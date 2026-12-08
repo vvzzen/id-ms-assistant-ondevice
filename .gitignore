@@ -7,3 +7,4 @@ swift-app/.build/
 swift-app/.swiftpm/
 results/runs/_merged_check/
 *.zip
+*.profraw

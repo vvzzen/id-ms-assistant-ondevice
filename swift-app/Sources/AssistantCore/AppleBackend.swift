@@ -107,7 +107,10 @@ public final class AppleFMBackend: AssistantBackend, @unchecked Sendable {
     /// (rejection reason or nil, human-readable detail). Rejection = the model/framework declined to answer.
     /// macOS 27 throws `LanguageModelError`; the older `LanguageModelSession.GenerationError` is handled too.
     static func classify(_ error: any Error) -> (String?, String) {
-        let detail = String(describing: error)
+        var detail = "\(type(of: error)): \(error)"
+        if let e = error as? LanguageModelError, case .unsupportedGenerationGuide(let g) = e {
+            detail += " (schema: \(g.schemaName ?? "-"); \(g.debugDescription); \(g.metadata))"
+        }
         if let e = error as? LanguageModelError {
             switch e {
             case .unsupportedLanguageOrLocale: return ("unsupported_language_or_locale", detail)

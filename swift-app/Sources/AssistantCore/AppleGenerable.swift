@@ -17,12 +17,14 @@ public enum AppleAction {
     case navigate(Navigate)
 }
 
+// Times use a description guide only: the macOS 27 on-device model rejects regex guides with
+// LanguageModelError.unsupportedGenerationGuide (checked on the first full run: 97/100 requests failed).
 let dateValues = ["today", "tomorrow", "day_after_tomorrow",
                   "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 @Generable(description: "set_alarm: Set an alarm that rings at a clock time.")
 public struct SetAlarm {
-    @Guide(description: "24-hour clock time HH:MM", #/([01][0-9]|2[0-3]):[0-5][0-9]/#)
+    @Guide(description: "24-hour clock time HH:MM")
     public var time: String
     @Guide(description: "relative date, only if mentioned", .anyOf(dateValues))
     public var date: String?
@@ -42,7 +44,7 @@ public struct SetTimer {
 public struct SetReminder {
     @Guide(description: "what to be reminded of")
     public var task: String
-    @Guide(description: "24-hour clock time HH:MM, only if mentioned", #/([01][0-9]|2[0-3]):[0-5][0-9]/#)
+    @Guide(description: "24-hour clock time HH:MM, only if mentioned")
     public var time: String?
     @Guide(description: "relative date, only if mentioned", .anyOf(dateValues))
     public var date: String?

@@ -29,13 +29,16 @@ if [ -d "$OUT" ]; then
 fi
 mkdir -p "$(dirname "$OUT")"
 
-args=(--model "$MERGED" --mlx-path "$OUT" -q --q-bits 4 --q-group-size 64)
-if [ "$upload" = 1 ]; then args+=(--upload-repo "$UPLOAD_REPO"); fi
-"$PY/mlx_lm.convert" "${args[@]}"
+"$PY/mlx_lm.convert" --model "$MERGED" --mlx-path "$OUT" -q --q-bits 4 --q-group-size 64
 
 du -sh "$OUT"
 # Smoke test: one command, greedy, the real system prompt.
 "$PY/python" eval/run_mlx_eval.py --model "$OUT" --limit 3 --out "${TMPDIR:-/tmp}/mlx_smoke.jsonl"
+
+# Upload with the hf CLI (mlx_lm.convert --upload-repo calls HfApi.upload_large_folder, which huggingface_hub 2.x removed).
+if [ "$upload" = 1 ]; then
+  "$PY/hf" upload "$UPLOAD_REPO" "$OUT" . --commit-message "Upload MLX 4-bit conversion"
+fi
 
 if [ "$clean" = 1 ]; then
   cache="${HF_HOME:-$HOME/.cache/huggingface}/hub/models--${MERGED//\//--}"
