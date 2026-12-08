@@ -38,9 +38,10 @@ cost of going from bf16 to 4-bit.
   `scripts/predict.py` writes, scored by the unchanged `upstream/src/metrics.py`. Greedy decoding, batch size 1, one
   untimed warm-up, a fresh session per command.
 - **Apple backend, two modes.** `apple_fm_guided` uses guided generation into a `@Generable` enum that mirrors the
-  8 actions (a unit test checks it against the schema), with `anyOf` guides for dates and enums and a regex
-  guide for `HH:MM`. This is how Apple intends the API to be used, and it makes the output schema-valid by
-  construction. `apple_fm_text` asks for plain text and parses it like Qwen3's output, for a like-for-like comparison.
+  8 actions (a unit test checks it against the schema), with `anyOf` guides for dates and enums. Times are guided by description only: on macOS 27 the
+  on-device model throws `unsupportedGenerationGuide` for a regex guide, so an `HH:MM` regex guide made every
+  request fail. This is how Apple intends the API to be used, and it makes the action and enum values
+  schema-valid by construction. `apple_fm_text` asks for plain text and parses it like Qwen3's output, for a like-for-like comparison.
 - **Qwen3 prompt parity.** The Swift app writes the Qwen3 chat template out by hand.
   `assistant-eval check-prompts` checks every test prompt against the real Jinja template from transformers
   (`eval/expected_prompts_qwen3.jsonl`), both the string and the token ids.

@@ -1,0 +1,12 @@
+{
+  "backend" : "mlx_swift_4bit",
+  "data" : "test.jsonl",
+  "date" : "2026-12-08T15:18:04Z",
+  "decoding" : "greedy (temperature 0)",
+  "machine" : "MacBookAir10,1",
+  "max_new_tokens" : 128,
+  "memory_gb" : 8,
+  "model" : "../models/mlx/qwen3-1.7b-id-ms-assistant-4bit",
+  "n" : 100,
+  "os" : "Version 27.2.1 (Build 26B131)"
+}

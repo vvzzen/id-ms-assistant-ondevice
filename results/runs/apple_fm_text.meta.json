@@ -1,0 +1,16 @@
+{
+  "apple_available" : true,
+  "apple_current_locale" : "en_ID",
+  "apple_supports_id_ID" : false,
+  "apple_supports_ms_MY" : false,
+  "apple_unavailable_reason" : null,
+  "backend" : "apple_fm_text",
+  "data" : "test.jsonl",
+  "date" : "2026-12-08T15:21:33Z",
+  "decoding" : "greedy (SamplingMode.greedy)",
+  "machine" : "MacBookAir10,1",
+  "memory_gb" : 8,
+  "model" : "SystemLanguageModel.default",
+  "n" : 100,
+  "os" : "Version 27.2.1 (Build 26B131)"
+}

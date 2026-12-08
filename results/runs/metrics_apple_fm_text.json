@@ -1,0 +1,69 @@
+{
+  "overall": {
+    "n": 100,
+    "rejection_rate": 0.05,
+    "error_rate": 0.0,
+    "valid_output": 0.95,
+    "action_acc": 0.94,
+    "slot_acc": 0.8011363636363636,
+    "exact_match": 0.63,
+    "answered_exact_match": 0.6631578947368421,
+    "mean_latency_ms": 1760.998947368421,
+    "median_latency_ms": 1749.7,
+    "mean_tokens_per_sec": 16.362105263157893
+  },
+  "by_style": {
+    "formal_id": {
+      "n": 25,
+      "rejection_rate": 0.12,
+      "error_rate": 0.0,
+      "valid_output": 0.88,
+      "action_acc": 0.88,
+      "slot_acc": 0.7391304347826086,
+      "exact_match": 0.64,
+      "answered_exact_match": 0.7272727272727273,
+      "mean_latency_ms": 1765.9409090909091,
+      "median_latency_ms": 1747.45,
+      "mean_tokens_per_sec": 16.236363636363635
+    },
+    "jakarta_slang": {
+      "n": 25,
+      "rejection_rate": 0.04,
+      "error_rate": 0.0,
+      "valid_output": 0.96,
+      "action_acc": 0.92,
+      "slot_acc": 0.8048780487804879,
+      "exact_match": 0.6,
+      "answered_exact_match": 0.625,
+      "mean_latency_ms": 1764.4666666666667,
+      "median_latency_ms": 1729.1,
+      "mean_tokens_per_sec": 15.904166666666667
+    },
+    "malay": {
+      "n": 25,
+      "rejection_rate": 0.04,
+      "error_rate": 0.0,
+      "valid_output": 0.96,
+      "action_acc": 0.96,
+      "slot_acc": 0.8222222222222222,
+      "exact_match": 0.68,
+      "answered_exact_match": 0.7083333333333334,
+      "mean_latency_ms": 1760.7541666666666,
+      "median_latency_ms": 1787.85,
+      "mean_tokens_per_sec": 16.8375
+    },
+    "code_switch": {
+      "n": 25,
+      "rejection_rate": 0.0,
+      "error_rate": 0.0,
+      "valid_output": 1.0,
+      "action_acc": 1.0,
+      "slot_acc": 0.8409090909090909,
+      "exact_match": 0.6,
+      "answered_exact_match": 0.6,
+      "mean_latency_ms": 1753.556,
+      "median_latency_ms": 1747.5,
+      "mean_tokens_per_sec": 16.456
+    }
+  }
+}
