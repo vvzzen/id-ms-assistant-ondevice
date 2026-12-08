@@ -1,0 +1,110 @@
+{
+  "dates": [
+    "today",
+    "tomorrow",
+    "day_after_tomorrow",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+  ],
+  "actions": {
+    "set_alarm": {
+      "time": {
+        "kind": "time",
+        "required": true
+      },
+      "date": {
+        "kind": "date"
+      },
+      "label": {
+        "kind": "text"
+      }
+    },
+    "set_timer": {
+      "duration_seconds": {
+        "kind": "int",
+        "required": true
+      },
+      "label": {
+        "kind": "text"
+      }
+    },
+    "set_reminder": {
+      "task": {
+        "kind": "text",
+        "required": true
+      },
+      "time": {
+        "kind": "time"
+      },
+      "date": {
+        "kind": "date"
+      }
+    },
+    "send_message": {
+      "recipient": {
+        "kind": "text",
+        "required": true
+      },
+      "message": {
+        "kind": "text",
+        "required": true
+      },
+      "app": {
+        "kind": "enum",
+        "values": [
+          "whatsapp",
+          "telegram",
+          "sms",
+          "line"
+        ]
+      }
+    },
+    "make_call": {
+      "contact": {
+        "kind": "text",
+        "required": true
+      },
+      "call_type": {
+        "kind": "enum",
+        "values": [
+          "voice",
+          "video"
+        ]
+      }
+    },
+    "get_weather": {
+      "location": {
+        "kind": "text"
+      },
+      "date": {
+        "kind": "date"
+      }
+    },
+    "play_music": {
+      "query": {
+        "kind": "text",
+        "required": true
+      }
+    },
+    "navigate": {
+      "destination": {
+        "kind": "text",
+        "required": true
+      },
+      "mode": {
+        "kind": "enum",
+        "values": [
+          "driving",
+          "motorcycle",
+          "walking",
+          "transit"
+        ]
+      }
+    }
+  }
+}
