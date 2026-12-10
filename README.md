@@ -1,7 +1,6 @@
 # On-device Indonesian/Malay assistant: Apple Foundation Models vs a fine-tuned Qwen3
 
-How well do on-device models serve Indonesian and Malay speakers today? This project runs the same frozen
-100-example test set, with the same 8 assistant actions and slots, through two models that both run locally on a
+This project runs the same frozen 100-example test set, with the same 8 assistant actions and slots, through two models that both run locally on a
 MacBook Air M1 (8 GB), and a SwiftUI app that shows them side by side.
 
 It builds on [vvzzen/id-ms-assistant-lora](https://github.com/vvzzen/id-ms-assistant-lora), a LoRA fine-tune of
@@ -126,6 +125,3 @@ results/         results.md (tables), error_analysis.md, per-run predictions and
   rejections and accuracy describe a configuration Apple doesn't promise to handle. That is the gap this measures.
 - **One machine.** Latency and tokens/s come from a single MacBook Air M1 with 8 GB, with other apps closed.
   The two backends report tokens/s differently.
-
-The eval scripts, merge notebook and Swift app were written with help from an LLM coding assistant
-(Claude, by Anthropic) and reviewed by me.
