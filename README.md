@@ -11,8 +11,31 @@ submodule in `upstream/`, pinned to a fixed commit, and provides the schema (`sr
 (`src/prompting.py`), the scorer (`src/metrics.py`) and the frozen test set (`data/test.jsonl`). Nothing in it is
 changed here.
 
-> **Status: work in progress.** The code is written; the merge, the 4-bit conversion and the runs have not
-> happened yet, so there are no results yet.
+## Results
+
+All runs on the same 100 commands (25 per style), scored by the same scorer. The on-device runs were done on a
+MacBook Air M1 (8 GB), macOS 27.2.
+
+| Backend | Rejected | Valid output | Exact match | Formal ID | Jakarta slang | Malay | Code-switch | Median latency |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3-1.7B + LoRA, bf16 (Colab, reference) | 0% | 100% | **91%** | 92% | 88% | 92% | 92% | – |
+| Qwen3-1.7B + LoRA, MLX 4-bit, Swift app | 0% | 89% | **75%** | 72% | 60% | 88% | 80% | 2.2 s |
+| Apple Foundation Model, guided (`@Generable`) | 4% | 96% | **54%** | 60% | 44% | 56% | 56% | 4.3 s |
+| Apple Foundation Model, plain text | 5% | 95% | **63%** | 64% | 60% | 68% | 60% | 1.8 s |
+
+- **Apple's model answers Indonesian and Malay, but misses about 4 in 10.** It did not reject a single command as
+  an unsupported language, though neither language is on its supported list. Its errors are mostly mapping into
+  the schema: copying *sabtu* or *lusa* instead of the date value, and converting minutes and hours to seconds.
+- **Guardrail false positives.** All of Apple's rejections (4 guided, 5 plain text) are safety filters on harmless
+  commands, such as an alarm to take medicine or a reminder to pick up a child from school. Formal Indonesian
+  triggers them most often.
+- **Quantization cost: 16 points.** Merging the adapter cost nothing (the merged bf16 model gives the same output
+  as the adapter on all 100 commands). Going to 4-bit cuts the model to under 1 GB and costs 16 points of exact
+  match. The Python (74%) and Swift (75%) 4-bit runs agree. Most new failures are broken JSON (dropped quotes)
+  rather than wrong actions.
+
+Full tables: [`results/results.md`](results/results.md). Error analysis with examples:
+[`results/error_analysis.md`](results/error_analysis.md).
 
 ## The two backends
 
@@ -26,10 +49,6 @@ changed here.
 This is a gap analysis, not a takedown. Apple's model is a general model built for the languages Apple supports,
 while the Qwen3 adapter was trained on this exact task and these four styles. The question is how far a
 general on-device model is from serving these users, and what a small task-specific adapter closes.
-
-Results will go in `results/results.md`: backend × style (formal Indonesian, Jakarta slang, Malay, code-switch) with
-rejection rate, valid output, action accuracy, slot accuracy, exact match, latency, tokens/s, and the quantization
-cost of going from bf16 to 4-bit.
 
 ## Method
 
@@ -73,7 +92,12 @@ cd id-ms-assistant-ondevice
    $E run --backend mlx && $E run --backend apple && $E run --backend apple-text
    cd .. && .venv/bin/python eval/report.py qwen3_lora_bf16=upstream/results/finetuned.jsonl \
        mlx4bit_python=results/runs/mlx4bit_python.jsonl mlx_swift_4bit=results/runs/mlx_swift_4bit.jsonl \
-       apple_fm_guided=results/runs/apple_fm_guided.jsonl apple_fm_text=results/runs/apple_fm_text.jsonl
+       apple_fm_guided=results/runs/apple_fm_guided.jsonl apple_fm_text=results/runs/apple_fm_text.jsonl \
+       qwen3_merged_bf16=results/runs/qwen3_merged_bf16.jsonl
+   for r in mlx_swift_4bit apple_fm_guided apple_fm_text; do
+     .venv/bin/python upstream/scripts/error_analysis.py results/runs/$r.jsonl \
+         --baseline results/runs/qwen3_merged_bf16.jsonl --out results/runs/error_analysis_$r.md
+   done
    ```
    The app: open `swift-app/Package.swift` in Xcode and run the `AssistantApp` scheme. Type a command, pick a
    backend (or both side by side) and you get an action card (e.g. "⏰ Alarm · 06:00 · tomorrow"), the raw JSON,
@@ -86,7 +110,7 @@ upstream/        git submodule: vvzzen/id-ms-assistant-lora (schema, prompt, sco
 models/          Colab merge notebook (merge_lora.py, make_merge_notebook.py), MLX 4-bit conversion (convert_mlx.sh)
 eval/            MLX Python eval, prompt/schema export for Swift, report (results table)
 swift-app/       SwiftUI app + assistant-eval CLI (Apple Foundation Models and MLX backends)
-results/         results.md and per-run files in results/runs/ (after the runs)
+results/         results.md (tables), error_analysis.md, per-run predictions and metrics in results/runs/
 ```
 
 ## Limitations
